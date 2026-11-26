@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренер по кикбоксу — МСМК | Индивидуальные и групповые тренировки</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+:root{--ink:#0a0a0a;--paper:#f5f3ef;--red:#d92b2b;--red-dark:#a81f1f;--steel:#1a1a1a;--gray:#8a8a8a;--line:rgba(245,243,239,.15)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Inter',Arial,sans-serif}
+.frame{width:min(1280px,calc(100% - 24px));margin:12px auto 40px;background:var(--ink);overflow:hidden;position:relative;border:1px solid var(--line)}
+.site{padding:0;position:relative;overflow:hidden}
+
+.site:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:linear-gradient(to right,transparent calc(8.333% - 1px),var(--paper) calc(8.333% - 1px),var(--paper) 8.333%,transparent 8.333%);background-size:12.5% 100%}
+.site>*{position:relative}
+
+.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:16px clamp(20px,5vw,60px);font:11px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--gray)}
+.topline nav{display:flex;gap:28px}
+.topline a{color:var(--paper);text-decoration:none;transition:color .2s}
+.topline a:hover{color:var(--red)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:calc(100vh - 80px);position:relative}
+.hero-copy{padding:clamp(40px,7vw,100px) clamp(20px,5vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:2}
+.hero-copy:before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:4px;background:var(--red)}
+
+.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(56px,9vw,130px);line-height:.88;letter-spacing:-.03em;font-weight:700;text-transform:uppercase;margin:0 0 24px}
+.hero-title span{color:var(--red);display:block}
+.hero-sub{font-size:clamp(16px,1.8vw,20px);line-height:1.5;max-width:440px;color:#c4c4c4;margin:0 0 28px}
+
+.rank-badge{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--red);padding:10px 18px;margin-bottom:28px;font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.rank-badge:before{content:'';width:8px;height:8px;background:var(--red);border-radius:50%}
+
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;padding:16px 28px;text-decoration:none;font:600 12px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.12em;transition:all .2s}
+.btn.red{background:var(--red);color:var(--paper)}
+.btn.red:hover{background:var(--paper);color:var(--ink)}
+.btn.outline{border:1px solid var(--paper);color:var(--paper)}
+.btn.outline:hover{background:var(--paper);color:var(--ink)}
+
+.hero-stats{display:flex;gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-family:'Oswald',sans-serif;font-size:clamp(32px,4vw,48px);line-height:1;font-weight:600}
+.hero-stats span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gray);margin-top:6px}
+
+/* ОБЛОЖКА — фото целиком, по центру */
+.hero-photo{position:relative;overflow:hidden;background:var(--steel);display:flex;align-items:center;justify-content:center;min-height:420px}
+.hero-photo img{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;object-position:center center;filter:grayscale(20%) contrast(1.1);display:block}
+.hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--ink) 0%,transparent 40%,transparent 100%);pointer-events:none}
+.hero-photo .photo-caption{position:absolute;bottom:24px;right:24px;z-index:3;font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--gray);writing-mode:vertical-rl;text-orientation:mixed}
+
+.section-head{display:flex;justify-content:space-between;align-items:end;padding:60px clamp(20px,5vw,60px) 30px;gap:20px}
+.section-head h2{font-family:'Oswald',sans-serif;font-size:clamp(32px,5vw,64px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0;font-weight:600}
+.section-head h2 em{font-style:normal;color:var(--red)}
+.section-head .idx{font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--gray);white-space:nowrap}
+
+.disciplines{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 clamp(20px,5vw,60px)}
+.disciplines article{padding:40px 28px;border-right:1px solid var(--line);position:relative}
+.disciplines article:last-child{border-right:0}
+.disciplines .num{font-family:'Oswald',sans-serif;font-size:56px;line-height:1;color:var(--red);opacity:.35;margin-bottom:16px}
+.disciplines h3{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.2vw,26px);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.disciplines p{font-size:14px;line-height:1.6;color:var(--gray);margin:0}
+
+/* ГРУППОВЫЕ */
+.group-info{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 clamp(20px,5vw,60px);border:1px solid var(--line)}
+.group-card{padding:40px 32px;border-right:1px solid var(--line)}
+.group-card .tag{display:inline-block;font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--red);border:1px solid var(--red);padding:5px 10px;margin-bottom:18px}
+.group-card h3{font-family:'Oswald',sans-serif;font-size:clamp(24px,2.6vw,32px);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px}
+.group-card p{font-size:15px;line-height:1.65;color:#b0b0b0;margin:0 0 24px;max-width:400px}
+.group-price{display:flex;gap:36px;flex-wrap:wrap}
+.group-price b{display:block;font-family:'Oswald',sans-serif;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--paper)}
+.group-price span{display:block;font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--gray);margin-top:6px}
+
+.schedule{padding:40px 32px}
+.schedule-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.schedule-head .meta{font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.schedule-row{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);gap:16px}
+.schedule-row:last-of-type{border-bottom:0}
+.schedule-row .time{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.2vw,26px);color:var(--paper)}
+.schedule-row .slot{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray)}
+
+/* ПЕРСОНАЛЬНЫЕ */
+.personal-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0 clamp(20px,5vw,60px);border:1px solid var(--line)}
+.personal-card{padding:36px 28px;border-right:1px solid var(--line);transition:background .25s;display:flex;flex-direction:column}
+.personal-card:last-child{border-right:0}
+.personal-card:hover{background:var(--steel)}
+.personal-num{font-family:'Oswald',sans-serif;font-size:48px;line-height:1;color:var(--red);opacity:.35;margin-bottom:14px}
+.personal-card h3{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.2vw,26px);text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px;line-height:1.15;min-height:58px}
+.personal-card p{font-size:14px;line-height:1.6;color:var(--gray);margin:0 0 20px;min-height:66px}
+.personal-price{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.2vw,38px);line-height:1;color:var(--paper);margin-top:auto}
+.personal-price:after{content:' ₽';font-size:.6em;color:var(--gray)}
+.personal-note{font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--gray);margin-top:8px}
+
+/* HOW */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0 clamp(20px,5vw,60px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps article{padding:32px 24px;border-right:1px solid var(--line)}
+.steps article:last-child{border-right:0}
+.steps .big{font-family:'Oswald',sans-serif;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--red);margin-bottom:12px}
+.steps h3{font-family:'Oswald',sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.steps p{font-size:13px;line-height:1.6;color:var(--gray);margin:0}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:340px 1fr;gap:0;margin:0 clamp(20px,5vw,60px);border:1px solid var(--line)}
+.about-photo{position:relative;overflow:hidden;background:var(--steel);min-height:440px}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(30%);position:relative;z-index:2}
+.about-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--ink) 0%,transparent 50%);z-index:3;pointer-events:none}
+.about-photo.no-photo:before{content:'coach-about.jpg';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:11px 'Inter',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);background:repeating-linear-gradient(45deg,#141414,#141414 16px,#1c1c1c 16px,#1c1c1c 32px);z-index:1}
+.about-text{padding:44px 40px}
+.about-text p{font-size:16px;line-height:1.7;color:#c4c4c4;margin:0 0 20px}
+.about-text p:last-of-type{margin-bottom:0}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.about-tags span{border:1px solid var(--line);padding:7px 12px;font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--gray)}
+
+/* ГАЛЕРЕИ */
+.gallery{position:relative;margin:0 clamp(20px,5vw,60px);border:1px solid var(--line);overflow:hidden}
+.gallery-viewport{overflow:hidden}
+.gallery-track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.gallery-page{flex:0 0 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.gallery-item{aspect-ratio:4/3;background:var(--steel);border:1px solid var(--line);overflow:hidden}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(10,10,10,.75);border:1px solid var(--line);color:var(--paper);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:5;backdrop-filter:blur(4px)}
+.gallery-btn:hover{background:var(--red);border-color:var(--red)}
+.gallery-btn.prev{left:12px}
+.gallery-btn.next{right:12px}
+.gallery-counter{position:absolute;bottom:14px;right:14px;font:10px 'Inter',sans-serif;letter-spacing:.15em;color:var(--gray);background:rgba(10,10,10,.7);padding:5px 10px;z-index:5}
+
+/* ВИДЕО */
+.video-item{position:relative;aspect-ratio:4/3;background:#000;border:1px solid var(--line);overflow:hidden}
+.video-item video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.video-item .video-label{position:absolute;left:8px;bottom:8px;font:9px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);background:rgba(10,10,10,.7);padding:4px 8px;pointer-events:none}
+
+/* CONTACT */
+.contact-block{padding:60px clamp(20px,5vw,60px) 80px;border-top:1px solid var(--line);margin-top:60px}
+.contact-block h2{font-family:'Oswald',sans-serif;font-size:clamp(40px,6vw,80px);line-height:.92;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 20px}
+.contact-block h2 em{font-style:normal;color:var(--red)}
+.contact-block > p{font-size:16px;line-height:1.6;color:var(--gray);max-width:480px;margin:0 0 32px}
+.contacts{display:flex;gap:16px;flex-wrap:wrap}
+.contacts a{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:1px solid var(--line);color:var(--paper);text-decoration:none;font:500 13px 'Inter',sans-serif;letter-spacing:.04em;transition:all .2s}
+.contacts a:hover{border-color:var(--red);color:var(--red)}
+.contact-address{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--gray);max-width:520px}
+.contact-address strong{display:block;font:600 11px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:8px}
+.footnote{padding:24px clamp(20px,5vw,60px);border-top:1px solid var(--line);font:10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--gray);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* MOBILE */
+@media(max-width:900px){
+  .frame{width:calc(100% - 12px);margin:6px auto 20px}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-copy{padding:48px 24px;order:2}
+  .hero-copy:before{top:0;bottom:auto;left:24px;width:60px;height:4px}
+  .hero-photo{order:1;height:auto;min-height:320px;max-height:70vh}
+  .hero-photo img{object-fit:contain;max-height:70vh}
+  .hero-photo:after{background:linear-gradient(to top,var(--ink) 0%,transparent 50%)}
+  .hero-title{font-size:clamp(44px,12vw,70px)}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .disciplines{grid-template-columns:1fr}
+  .disciplines article{border-right:0;border-bottom:1px solid var(--line);padding:28px 20px}
+  .disciplines article:last-child{border-bottom:0}
+  .group-info{grid-template-columns:1fr}
+  .group-card{border-right:0;border-bottom:1px solid var(--line);padding:28px 20px}
+  .schedule{padding:28px 20px}
+  .personal-grid{grid-template-columns:1fr}
+  .personal-card{border-right:0;border-bottom:1px solid var(--line);padding:28px 20px}
+  .personal-card:last-child{border-bottom:0}
+  .personal-card h3,.personal-card p{min-height:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps article{border-right:0;border-bottom:1px solid var(--line);padding:24px 20px}
+  .steps article:nth-child(odd){border-right:1px solid var(--line)}
+  .steps article:last-child,.steps article:nth-last-child(2){border-bottom:0}
+  .about{grid-template-columns:1fr}
+  .about-photo{min-height:320px;max-height:420px}
+  .about-text{padding:32px 24px}
+  .gallery-page{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+  .gallery-btn{width:40px;height:40px;font-size:18px}
+  .topline{padding:12px 20px;font-size:10px}
+  .topline nav a:nth-child(2){display:none}
+  .section-head{padding:40px 20px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+  .contact-block{padding:40px 20px 50px}
+  .footnote{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="frame"><div class="site">
+
+  <!-- TOPLINE -->
+  <div class="topline">
+    <span>Кикбоксинг / МСМК</span>
+    <nav><a href="#groups">Группы</a><a href="#gallery-photo">Фото</a><a href="#gallery-video">Видео</a><a href="#about">О тренере</a><a href="#contact">Записаться ↗</a></nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="rank-badge">Мастер спорта международного класса</div>
+      <h1 class="hero-title">
+        Кикбоксинг<br>
+        один <span>на один</span>
+      </h1>
+      <p class="hero-sub">Индивидуальные и групповые тренировки с действующим МСМК. Техника, спарринги, подготовка к соревнованиям — без «средней программы» и толпы в зале.</p>
+
+      <div class="hero-cta">
+        <a class="btn red" href="#contact">Записаться ↗</a>
+        <a class="btn outline" href="#groups">Группы</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><b>34</b><span>года в спорте</span></div>
+        <div><b>МСМК</b><span>титул</span></div>
+        <div><b>1-на-1</b><span>и группы</span></div>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <img src="coach-hero.jpg" alt="Тренер по кикбоксу — МСМК">
+      <div class="photo-caption">Я / кикбоксинг</div>
+    </div>
+  </section>
+
+  <!-- DISCIPLINES -->
+  <div class="section-head">
+    <h2>Дисциплины <em>кикбоксинга</em></h2>
+    <span class="idx">01 / Специализация</span>
+  </div>
+  <div class="disciplines">
+    <article>
+      <div class="num">01</div>
+      <h3>К-1</h3>
+      <p>Самый жёсткий раздел: полный контакт, удары коленом, клинч. Работа на дистанции и в ближнем бою.</p>
+    </article>
+    <article>
+      <div class="num">02</div>
+      <h3>Лоу-кик</h3>
+      <p>Полный контакт с ударами по ногам. Техника лоу-киков, защита, работа вторым номером.</p>
+    </article>
+    <article>
+      <div class="num">03</div>
+      <h3>Фулл-контакт</h3>
+      <p>Классика рингового кикбоксинга: руки и ноги выше пояса, полная сила удара, работа на дистанции.</p>
+    </article>
+  </div>
+
+  <!-- ГРУППОВЫЕ ЗАНЯТИЯ -->
+  <div id="groups" class="section-head">
+    <h2>Групповые <em>занятия</em></h2>
+    <span class="idx">02 / Группы</span>
+  </div>
+
+  <div class="group-info">
+    <div class="group-card">
+      <span class="tag">Группа</span>
+      <h3>Кикбоксинг в группе</h3>
+      <p>Работа в паре и на снарядах, техника, ОФП. Подходит для тех, кто хочет тренироваться регулярно и в команде.</p>
+      <div class="group-price">
+        <div><b>500 ₽</b><span>разовое занятие</span></div>
+        <div><b>4 500 ₽</b><span>абонемент · 12 занятий</span></div>
+      </div>
+    </div>
+
+    <div class="schedule">
+      <div class="schedule-head">
+        <span class="meta">Расписание</span>
+        <span class="meta">Пн · Ср · Пт</span>
+      </div>
+      <div class="schedule-row">
+        <div class="time">07:40 — 09:00</div>
+        <div class="slot">Утренняя группа</div>
+      </div>
+      <div class="schedule-row">
+        <div class="time">20:00 — 22:00</div>
+        <div class="slot">Вечерняя группа</div>
+      </div>
+      <p class="small" style="margin-top:16px;opacity:.7">Понедельник, среда, пятница. Запись заранее — количество мест в группе ограничено.</p>
+    </div>
+  </div>
+
+  <!-- ПЕРСОНАЛЬНЫЕ ФОРМАТЫ -->
+  <div class="section-head">
+    <h2>Персональные <em>форматы</em></h2>
+    <span class="idx">03 / 1-на-1 и мини-группы</span>
+  </div>
+  <div class="personal-grid">
+    <div class="personal-card">
+      <div class="personal-num">01</div>
+      <h3>Персональная тренировка</h3>
+      <p>Один на один с тренером. Полностью под вашу задачу.</p>
+      <div class="personal-price">2 000 ₽</div>
+      <div class="personal-note">за тренировку · 1 человек</div>
+    </div>
+    <div class="personal-card">
+      <div class="personal-num">02</div>
+      <h3>Тренировка 2–3 человека</h3>
+      <p>Мини-группа: работа в паре, больше внимания каждому.</p>
+      <div class="personal-price">3 000 ₽</div>
+      <div class="personal-note">за группу · 2–3 человека</div>
+    </div>
+    <div class="personal-card">
+      <div class="personal-num">03</div>
+      <h3>Тренировка от 4 до 8 человек</h3>
+      <p>Небольшая группа с тренером: техника, спарринги, ОФП.</p>
+      <div class="personal-price">4 000 ₽</div>
+      <div class="personal-note">за группу · 4–8 человек</div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="section-head">
+    <h2>Как проходит <em>работа</em></h2>
+    <span class="idx">04 / Процесс</span>
+  </div>
+  <div class="steps">
+    <article>
+      <div class="big">01</div>
+      <h3>Знакомство</h3>
+      <p>Обсуждаем цель, опыт, ограничения. Без обязательств.</p>
+    </article>
+    <article>
+      <div class="big">02</div>
+      <h3>Диагностика</h3>
+      <p>Смотрим базу: стойка, движение, координация. Определяем точку старта.</p>
+    </article>
+    <article>
+      <div class="big">03</div>
+      <h3>Тренировки</h3>
+      <p>Техника, лапы, мешок, ОФП. Постепенно — работа в паре и спарринги.</p>
+    </article>
+    <article>
+      <div class="big">04</div>
+      <h3>Прогресс</h3>
+      <p>Сверяем результат с целью каждые несколько недель. Корректируем план.</p>
+    </article>
+  </div>
+
+  <!-- ГАЛЕРЕЯ ФОТО -->
+  <div id="gallery-photo" class="section-head">
+    <h2>Галерея <em>фото</em></h2>
+    <span class="idx">05 / Фото</span>
+  </div>
+  <div class="gallery">
+    <div class="gallery-viewport">
+      <div class="gallery-track" id="photoTrack">
+        <div class="gallery-page">
+          <div class="gallery-item"><img src="gallery-1.jpg" alt="Фото 1"></div>
+          <div class="gallery-item"><img src="gallery-2.jpg" alt="Фото 2"></div>
+          <div class="gallery-item"><img src="gallery-3.jpg" alt="Фото 3"></div>
+          <div class="gallery-item"><img src="gallery-4.jpg" alt="Фото 4"></div>
+        </div>
+        <div class="gallery-page">
+          <div class="gallery-item"><img src="gallery-5.jpg" alt="Фото 5"></div>
+          <div class="gallery-item"><img src="gallery-6.jpg" alt="Фото 6"></div>
+          <div class="gallery-item"><img src="gallery-7.jpg" alt="Фото 7"></div>
+          <div class="gallery-item"><img src="gallery-8.jpg" alt="Фото 8"></div>
+        </div>
+      </div>
+    </div>
+    <button class="gallery-btn prev" id="photoPrev" aria-label="Назад">‹</button>
+    <button class="gallery-btn next" id="photoNext" aria-label="Вперёд">›</button>
+    <div class="gallery-counter" id="photoCounter">1 / 2</div>
+  </div>
+
+  <!-- ГАЛЕРЕЯ ВИДЕО -->
+  <div id="gallery-video" class="section-head">
+    <h2>Галерея <em>видео</em></h2>
+    <span class="idx">06 / Видео</span>
+  </div>
+  <div class="gallery">
+    <div class="gallery-viewport">
+      <div class="gallery-track" id="videoTrack">
+        <div class="gallery-page">
+          <div class="video-item">
+            <video src="video-1.mp4" poster="video-1.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-1.mp4</span>
+          </div>
+          <div class="video-item">
+            <video src="video-2.mp4" poster="video-2.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-2.mp4</span>
+          </div>
+          <div class="video-item">
+            <video src="video-3.mp4" poster="video-3.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-3.mp4</span>
+          </div>
+          <div class="video-item">
+            <video src="video-4.mp4" poster="video-4.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-4.mp4</span>
+          </div>
+        </div>
+        <div class="gallery-page">
+          <div class="video-item">
+            <video src="video-5.mp4" poster="video-5.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-5.mp4</span>
+          </div>
+          <div class="video-item">
+            <video src="video-6.mp4" poster="video-6.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-6.mp4</span>
+          </div>
+          <div class="video-item">
+            <video src="video-7.mp4" poster="video-7.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-7.mp4</span>
+          </div>
+          <div class="video-item">
+            <video src="video-8.mp4" poster="video-8.jpg" preload="metadata" controls playsinline></video>
+            <span class="video-label">video-8.mp4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="gallery-btn prev" id="videoPrev" aria-label="Назад">‹</button>
+    <button class="gallery-btn next" id="videoNext" aria-label="Вперёд">›</button>
+    <div class="gallery-counter" id="videoCounter">1 / 2</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section-head">
+    <h2>О <em>тренере</em></h2>
+    <span class="idx">07 / Профиль</span>
+  </div>
+  <div class="about">
+    <div class="about-photo">
+      <img src="coach-about.jpg" alt="Тренер по кикбоксу"
+           onerror="this.style.display='none';this.parentNode.classList.add('no-photo')">
+    </div>
+    <div class="about-text">
+      <p><strong>Я</strong> — тренер по кикбоксу, мастер спорта международного класса. 34 года в спорте. Выступал на [уровень соревнований: чемпионаты России, Европы, мира / Кубки].</p>
+      <p>Специализация — ринговые дисциплины: К-1, лоу-кик, фулл-контакт. Работаю с взрослыми и подростками, ставлю технику с нуля, готовлю к спаррингам и соревнованиям.</p>
+      <p>Подход без крика и давления: объясняю, зачем нужен каждый элемент, и подбираю нагрузку под человека. На тренировке важно, чтобы вы понимали, что делаете и зачем.</p>
+      <div class="about-tags">
+        <span>МСМК</span>
+        <span>К-1</span>
+        <span>Лоу-кик</span>
+        <span>Фулл-контакт</span>
+        <span>Спарринги</span>
+        <span>ОФП</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-block">
+    <h2>Записаться<br><em>на тренировку</em></h2>
+    <p>Напишите пару слов: цель, опыт, удобное время. Отвечу и предложу первый шаг — знакомство или пробную тренировку.</p>
+    <div class="contacts">
+      <a href="tel:79232786868">📞 7 923 278-68-68</a>
+      <a href="https://t.me/nvgrigoryev24" target="_blank" rel="noopener">✈️ @nvgrigoryev24</a>
+    </div>
+    <div class="contact-address">
+      <strong>Адрес</strong>
+      Красноярск, стадион «Локомотив»<br>
+      ул. Ленина, 90
+    </div>
+  </div>
+
+  <div class="footnote">
+    <span>© 2026 Я · Кикбоксинг · МСМК</span>
+    <span>Красноярск / индивидуальные и групповые тренировки</span>
+  </div>
+
+</div></div>
+
+<script>
+(function(){
+  function initGallery(trackId, prevId, nextId, counterId){
+    var track = document.getElementById(trackId);
+    var pages = track.children.length;
+    var idx = 0;
+    var counter = document.getElementById(counterId);
+
+    function pauseAll(){
+      track.querySelectorAll('video').forEach(function(v){ v.pause(); });
+    }
+
+    function update(){
+      pauseAll();
+      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+      counter.textContent = (idx + 1) + ' / ' + pages;
+    }
+
+    document.getElementById(prevId).onclick = function(){ idx = (idx - 1 + pages) % pages; update(); };
+    document.getElementById(nextId).onclick = function(){ idx = (idx + 1) % pages; update(); };
+    update();
+  }
+
+  initGallery('photoTrack','photoPrev','photoNext','photoCounter');
+  initGallery('videoTrack','videoPrev','videoNext','videoCounter');
+})();
+</script>
+</body>
+</html>
